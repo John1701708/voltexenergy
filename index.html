@@ -3,24 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voltex Energy - Premium Electricity & Gas Plans | Save Up To 30%</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Voltex Energy - Compare & Save on Electricity & Natural Gas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #0a0e27;
-            --primary-light: #1a237e;
-            --accent: #00d4ff;
-            --accent-glow: rgba(0, 212, 255, 0.3);
-            --success: #00c853;
-            --warning: #ffd600;
-            --text: #ffffff;
-            --text-secondary: #a0aec0;
-            --bg: #0f172a;
-            --bg-light: #1e293b;
-            --card: rgba(30, 41, 59, 0.8);
-            --border: rgba(255, 255, 255, 0.1);
-            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #10b981;
+            --accent-light: #34d399;
+            --gold: #f59e0b;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-lg: 16px;
         }
 
         * {
@@ -29,282 +30,130 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* AI Chat Bot Overlay */
-        .ai-chat-widget {
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-text {
+            height: 16px;
+            margin-bottom: 8px;
+        }
+
+        .skeleton-title {
+            height: 24px;
+            width: 60%;
+            margin-bottom: 16px;
+        }
+
+        .skeleton-card {
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Toast */
+        .toast {
             position: fixed;
-            bottom: 100px;
-            right: 30px;
-            width: 380px;
-            height: 500px;
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            animation: slideUp 0.3s ease;
-        }
-
-        .ai-chat-widget.active {
-            display: flex;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .ai-header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            padding: 20px;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
             display: flex;
             align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .ai-avatar {
-            width: 40px;
-            height: 40px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-weight: 700;
-            box-shadow: 0 0 20px var(--accent-glow);
-        }
-
-        .ai-status {
-            width: 10px;
-            height: 10px;
-            background: var(--success);
-            border-radius: 50%;
-            margin-left: auto;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .ai-body {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .message {
-            max-width: 80%;
-            padding: 12px 16px;
-            border-radius: 16px;
-            font-size: 14px;
-            line-height: 1.5;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .message.bot {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
-
-        .message.user {
-            background: var(--accent);
-            color: var(--primary);
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
+            gap: 0.75rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
             font-weight: 500;
+            max-width: 350px;
         }
 
-        .quick-replies {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 5px;
+        .toast.show {
+            transform: translateX(0);
         }
 
-        .quick-btn {
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
-
-        .quick-btn:hover {
-            background: var(--accent);
-            color: var(--primary);
-            box-shadow: 0 0 15px var(--accent-glow);
-        }
-
-        .ai-footer {
-            padding: 15px 20px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            gap: 10px;
-        }
-
-        .ai-input {
-            flex: 1;
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            padding: 12px 16px;
-            border-radius: 25px;
-            color: var(--text);
-            font-family: inherit;
-            outline: none;
-            transition: all 0.3s;
-        }
-
-        .ai-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 15px var(--accent-glow);
-        }
-
-        .ai-send {
-            width: 45px;
-            height: 45px;
-            background: var(--accent);
-            border: none;
-            border-radius: 50%;
-            color: var(--primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-        }
-
-        .ai-send:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 20px var(--accent-glow);
-        }
-
-        .chat-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--accent) 0%, #00a8cc 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 24px;
-            cursor: pointer;
-            box-shadow: 0 10px 30px var(--accent-glow);
-            z-index: 9998;
-            transition: all 0.3s;
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-
-        .chat-toggle:hover {
-            transform: scale(1.1) rotate(10deg);
-        }
-
-        .chat-toggle.active {
+        .toast.error {
             background: #ef4444;
-            transform: rotate(45deg);
         }
 
-        .typing-indicator {
-            display: flex;
-            gap: 5px;
-            padding: 15px;
-            align-self: flex-start;
-        }
-
-        .typing-indicator span {
-            width: 8px;
-            height: 8px;
-            background: var(--text-secondary);
-            border-radius: 50%;
-            animation: typing 1.4s infinite;
-        }
-
-        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes typing {
-            0%, 60%, 100% { transform: translateY(0); }
-            30% { transform: translateY(-10px); }
+        .toast.success {
+            background: var(--accent);
+            color: white;
         }
 
         /* Navigation */
         nav {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            padding: 1rem 0;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
 
         .nav-container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-size: 2rem;
+            font-size: 1.75rem;
             font-weight: 800;
-            color: var(--text);
+            color: var(--primary);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
+            font-family: 'Playfair Display', serif;
         }
 
         .logo i {
             color: var(--accent);
-            font-size: 2.5rem;
-            filter: drop-shadow(0 0 10px var(--accent-glow));
+            font-size: 2rem;
         }
 
         .nav-links {
             display: flex;
-            gap: 3rem;
+            gap: 2.5rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
-            color: var(--text-secondary);
             text-decoration: none;
+            color: var(--text);
             font-weight: 600;
             font-size: 0.95rem;
             transition: all 0.3s;
@@ -316,64 +165,50 @@
             color: var(--accent);
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s;
-            box-shadow: 0 0 10px var(--accent);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent) 0%, #00a8cc 100%);
-            color: var(--primary);
-            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
             border-radius: 50px;
             font-weight: 700;
             text-decoration: none;
+            transition: all 0.3s;
             border: none;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            box-shadow: 0 10px 30px var(--accent-glow);
-            transition: all 0.3s;
-            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px var(--accent-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
         }
 
         .mobile-menu-btn {
             display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
             background: none;
             border: none;
-            color: var(--text);
-            font-size: 1.5rem;
-            cursor: pointer;
         }
 
-        /* Hero Section */
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Hero */
         .hero {
-            min-height: 100vh;
-            background: 
-                radial-gradient(ellipse at top, rgba(0, 212, 255, 0.15), transparent 50%),
-                radial-gradient(ellipse at bottom right, rgba(26, 35, 126, 0.3), transparent 50%),
-                var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
             padding: 8rem 2rem 4rem;
+            margin-top: 0;
             position: relative;
             overflow: hidden;
         }
@@ -381,131 +216,92 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: 20%;
-            left: 10%;
-            width: 300px;
-            height: 300px;
-            background: var(--accent);
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: 0.2;
-            animation: float 6s ease-in-out infinite;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(20px, -20px) scale(1.1); }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
 
         .hero-container {
-            max-width: 900px;
+            max-width: 800px;
+            margin: 0 auto;
             text-align: center;
+            position: relative;
             z-index: 1;
         }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid var(--accent);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            color: var(--accent);
-            margin-bottom: 2rem;
-            font-weight: 600;
-        }
-
         .hero h1 {
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: 800;
-            line-height: 1.1;
+            color: var(--primary);
             margin-bottom: 1.5rem;
-            background: linear-gradient(to right, #fff, var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
         }
 
         .hero-subtitle {
             font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
         }
 
         .zip-box {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            padding: 3rem;
-            border-radius: 24px;
-            box-shadow: var(--shadow);
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid var(--border);
             position: relative;
-            overflow: hidden;
-        }
-
-        .zip-box::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.1), transparent);
-            transform: rotate(45deg);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) rotate(45deg); }
         }
 
         .input-group {
             display: flex;
             gap: 1rem;
-            position: relative;
-            z-index: 1;
+            margin-bottom: 1rem;
         }
 
         .form-control {
             flex: 1;
-            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem 1.5rem;
             border: 2px solid var(--border);
-            padding: 1.25rem 1.5rem;
-            border-radius: 16px;
-            color: var(--text);
+            border-radius: var(--radius);
             font-size: 1.1rem;
             font-family: inherit;
-            outline: none;
             transition: all 0.3s;
+            outline: none;
         }
 
         .form-control:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 30px var(--accent-glow);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
         }
 
         .form-control.error {
             border-color: #ef4444;
-            animation: shake 0.5s;
         }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
+        .help-text {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
         }
 
         .error-text {
             color: #ef4444;
-            margin-top: 1rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
             display: none;
-            position: relative;
-            z-index: 1;
         }
 
         .loading-overlay {
@@ -514,328 +310,324 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(255,255,255,0.9);
             display: none;
             align-items: center;
             justify-content: center;
             flex-direction: column;
             gap: 1rem;
+            border-radius: var(--radius-lg);
             z-index: 10;
-            backdrop-filter: blur(10px);
         }
 
         .loading-overlay.show {
             display: flex;
         }
 
-        .loader {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(0, 212, 255, 0.1);
-            border-top-color: var(--accent);
+        .spinner-large {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        .trust-badges {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .trust-item i {
-            color: var(--accent);
-            font-size: 1.25rem;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         /* Stats */
         .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            padding: 4rem 2rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .stats-grid {
             max-width: 1200px;
-            margin: -3rem auto 4rem;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 100;
-        }
-
-        .stat-card {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            padding: 2rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
             text-align: center;
-            border-radius: 16px;
-            margin: 0 -0.5rem;
-            position: relative;
-            overflow: hidden;
         }
 
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-        }
-
-        .stat-number {
+        .stat-item h3 {
             font-size: 2.5rem;
             font-weight: 800;
             color: var(--accent);
-            display: block;
             margin-bottom: 0.5rem;
-            text-shadow: 0 0 20px var(--accent-glow);
         }
 
-        /* Plans Section */
-        .plans-section {
-            padding: 4rem 2rem;
-            display: none;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .plans-section.active {
-            display: block;
-        }
-
+        /* Utility Bar */
         .utility-bar {
-            background: linear-gradient(135deg, rgba(26, 35, 126, 0.5) 0%, rgba(10, 14, 39, 0.5) 100%);
-            border: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
             padding: 1.5rem 2rem;
-            border-radius: 16px;
+            margin: 2rem auto;
+            max-width: 1200px;
+            border-radius: var(--radius);
             display: flex;
             align-items: center;
             gap: 1.5rem;
-            margin-bottom: 3rem;
-            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-lg);
         }
 
         .utility-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--accent);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: var(--primary);
-            box-shadow: 0 0 30px var(--accent-glow);
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .utility-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: var(--accent);
+        }
+
+        .utility-info p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Plans Section */
+        .plans-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: none;
+        }
+
+        .plans-container.active {
+            display: block;
         }
 
         .tabs {
             display: flex;
             gap: 1rem;
-            margin-bottom: 3rem;
+            margin: 2rem 0;
             justify-content: center;
         }
 
         .tab {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
             padding: 1rem 2.5rem;
+            border: 2px solid var(--border);
+            background: white;
             border-radius: 50px;
-            color: var(--text-secondary);
-            font-weight: 600;
             cursor: pointer;
+            font-weight: 700;
             transition: all 0.3s;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
+            font-size: 1.1rem;
         }
 
         .tab.active {
-            background: var(--accent);
-            color: var(--primary);
-            border-color: var(--accent);
-            box-shadow: 0 0 30px var(--accent-glow);
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
         }
 
         .plans-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 2rem;
+            margin-top: 3rem;
         }
 
         .plan-card {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 24px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
             padding: 2.5rem;
             position: relative;
-            transition: all 0.4s;
-            overflow: hidden;
-        }
-
-        .plan-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .plan-card:hover::before {
-            opacity: 1;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
         }
 
         .plan-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
             border-color: var(--accent);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
         }
 
         .plan-card.featured {
-            border-color: var(--accent);
-            transform: scale(1.05);
-            box-shadow: 0 0 40px var(--accent-glow);
+            border-color: var(--gold);
+            transform: scale(1.03);
         }
 
         .plan-card.featured:hover {
-            transform: scale(1.05) translateY(-10px);
+            transform: scale(1.03) translateY(-5px);
         }
 
-        .popular-badge {
+        .badge-popular {
             position: absolute;
-            top: -1px;
-            right: 2rem;
-            background: linear-gradient(135deg, var(--accent) 0%, #00a8cc 100%);
+            top: -12px;
+            right: 20px;
+            background: var(--gold);
             color: var(--primary);
-            padding: 0.5rem 1.5rem;
-            border-radius: 0 0 12px 12px;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            box-shadow: var(--shadow);
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-type {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
         }
 
         .price-tag {
             margin: 2rem 0;
+            padding: 1.5rem 0;
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
         }
 
         .price {
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: 800;
+            color: var(--primary);
             line-height: 1;
-            background: linear-gradient(to right, #fff, var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .price span {
             font-size: 1rem;
-            color: var(--text-secondary);
-            -webkit-text-fill-color: var(--text-secondary);
+            color: var(--text-light);
             font-weight: 500;
         }
 
-        .savings-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(0, 200, 83, 0.1);
-            border: 1px solid var(--success);
-            color: var(--success);
+        .savings-highlight {
+            background: #ecfdf5;
+            color: var(--accent);
             padding: 0.5rem 1rem;
-            border-radius: 50px;
+            border-radius: 20px;
             font-size: 0.875rem;
-            font-weight: 600;
-            margin-top: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 0.5rem;
         }
 
         .features-list {
             list-style: none;
             margin: 2rem 0;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
         }
 
         .features-list li {
+            padding: 0.75rem 0;
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            color: var(--text-secondary);
+            color: var(--text);
+            font-size: 0.95rem;
         }
 
         .features-list i {
             color: var(--accent);
         }
 
-        /* Testimonials */
-        .testimonials {
+        /* Section Styles */
+        .section {
             padding: 6rem 2rem;
-            background: 
-                radial-gradient(ellipse at center, rgba(0, 212, 255, 0.05) 0%, transparent 70%),
-                var(--bg);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
         }
 
-        .section-header {
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
             text-align: center;
             margin-bottom: 4rem;
         }
 
-        .section-header h2 {
+        .section-title h2 {
             font-size: 2.5rem;
+            color: var(--primary);
             margin-bottom: 1rem;
-            background: linear-gradient(to right, #fff, var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-weight: 800;
         }
 
-        .testimonial-grid {
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.125rem;
+        }
+
+        /* How it Works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 20px rgba(16,185,129,0.3);
+        }
+
+        .step-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
         }
 
-        .testimonial-card {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
+        .testimonial {
+            background: white;
             padding: 2rem;
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
         }
 
         .stars {
-            color: var(--warning);
+            color: var(--gold);
             margin-bottom: 1rem;
             font-size: 0.9rem;
         }
 
         .testimonial-text {
-            color: var(--text-secondary);
-            font-style: italic;
+            color: var(--text);
             margin-bottom: 1.5rem;
-            line-height: 1.7;
+            font-style: italic;
+            line-height: 1.6;
         }
 
         .testimonial-author {
@@ -844,88 +636,137 @@
             gap: 1rem;
         }
 
-        .author-avatar {
+        .avatar {
             width: 45px;
             height: 45px;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--primary-light) 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .author-info div:first-child {
             font-weight: 700;
             color: var(--primary);
         }
 
+        .author-info div:last-child {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* Calculator */
+        .calculator-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        .calc-input-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .calc-input-group input {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            min-width: 250px;
+        }
+
+        .savings-result {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .savings-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        .calculation-detail {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
         /* Enrollment */
         .enrollment-section {
-            min-height: 100vh;
-            padding: 6rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
             display: none;
-            background: 
-                radial-gradient(ellipse at top right, rgba(0, 212, 255, 0.1), transparent 50%),
-                var(--bg);
         }
 
         .enrollment-section.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
         }
 
         .enroll-card {
-            background: var(--card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            width: 100%;
-            max-width: 700px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
             overflow: hidden;
-            box-shadow: var(--shadow);
         }
 
         .enroll-header {
-            background: linear-gradient(135deg, rgba(26, 35, 126, 0.5) 0%, rgba(10, 14, 39, 0.5) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
             padding: 2.5rem;
             text-align: center;
-            border-bottom: 1px solid var(--border);
         }
 
-        .step-indicator {
+        .enroll-steps {
             display: flex;
             justify-content: center;
-            gap: 2rem;
+            gap: 3rem;
             margin-top: 2rem;
         }
 
-        .step-dot {
+        .step-indicator {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 0.5rem;
             opacity: 0.5;
-            transition: all 0.3s;
         }
 
-        .step-dot.active {
+        .step-indicator.active {
             opacity: 1;
         }
 
         .step-circle {
             width: 40px;
             height: 40px;
-            border: 2px solid var(--accent);
+            border: 2px solid white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            color: var(--accent);
-            box-shadow: 0 0 20px var(--accent-glow);
         }
 
-        .step-dot.active .step-circle {
+        .step-indicator.active .step-circle {
             background: var(--accent);
-            color: var(--primary);
+            border-color: var(--accent);
         }
 
         .enroll-body {
@@ -938,10 +779,9 @@
 
         .form-step.active {
             display: block;
-            animation: fadeIn 0.5s ease;
         }
 
-        .form-row {
+        .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
@@ -958,38 +798,138 @@
         label {
             display: block;
             margin-bottom: 0.5rem;
-            color: var(--text-secondary);
-            font-weight: 500;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(16,185,129,0.1);
+        }
+
+        .review-box {
+            background: var(--bg-alt);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .review-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .review-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
         }
 
         /* Footer */
         footer {
             background: var(--primary);
-            border-top: 1px solid var(--border);
+            color: white;
             padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
         }
 
         .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto;
+            margin-bottom: 3rem;
         }
 
         .footer-section h3 {
             color: var(--accent);
             margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
         }
 
         .footer-section a {
-            color: var(--text-secondary);
+            color: rgba(255,255,255,0.8);
             text-decoration: none;
-            display: block;
-            margin-bottom: 0.75rem;
             transition: color 0.3s;
             cursor: pointer;
         }
@@ -998,225 +938,442 @@
             color: var(--accent);
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-            .nav-links { display: none; }
-            .mobile-menu-btn { display: block; }
-            .plans-grid { grid-template-columns: 1fr; }
-            .form-row { grid-template-columns: 1fr; }
-            .ai-chat-widget { 
-                width: calc(100% - 40px); 
-                right: 20px;
-                bottom: 90px;
-            }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
         }
 
-        .hidden { display: none !important; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .hero h1 { font-size: 2.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .plans-grid { grid-template-columns: 1fr; }
+            .calc-input-group { flex-direction: column; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- AI Chat Widget -->
-    <div class="ai-chat-widget" id="aiChat">
-        <div class="ai-header">
-            <div class="ai-avatar">V</div>
-            <div>
-                <div style="font-weight: 700;">Voltex Assistant</div>
-                <div style="font-size: 0.8rem; color: var(--text-secondary);">AI Powered</div>
-            </div>
-            <div class="ai-status"></div>
-            <button onclick="toggleChat()" style="background: none; border: none; color: var(--text); margin-left: auto; cursor: pointer; font-size: 1.25rem;">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div class="ai-body" id="chatBody">
-            <div class="message bot">
-                👋 Hi! I'm your Voltex Energy assistant. I can help you find the best rates, explain our plans, or connect you with a human agent. What would you like to know?
-                <div class="quick-replies">
-                    <button class="quick-btn" onclick="sendQuick('Check rates')">Check rates</button>
-                    <button class="quick-btn" onclick="sendQuick('How to switch')">How to switch</button>
-                    <button class="quick-btn" onclick="sendQuick('Contact support')">Contact support</button>
-                </div>
-            </div>
-        </div>
-        <div class="ai-footer">
-            <input type="text" class="ai-input" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendMessage()">
-            <button class="ai-send" onclick="sendMessage()">
-                <i class="fas fa-paper-plane"></i>
-            </button>
-        </div>
-    </div>
-
-    <div class="chat-toggle" id="chatToggle" onclick="toggleChat()">
-        <i class="fas fa-bolt"></i>
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Message</span>
     </div>
 
     <!-- Navigation -->
-    <nav>
+    <nav id="navbar">
         <div class="nav-container">
-            <a href="#" class="logo">
+            <a href="#" class="logo" onclick="showSection('home')">
                 <i class="fas fa-bolt"></i>
-                Voltex
+                Voltex Energy
             </a>
             <ul class="nav-links">
                 <li><a onclick="showSection('home')">Home</a></li>
-                <li><a onclick="scrollToPlans()">Plans</a></li>
+                <li><a onclick="showSection('about')">About Us</a></li>
+                <li><a onclick="showSection('how')">How It Works</a></li>
                 <li><a onclick="showSection('testimonials')">Reviews</a></li>
                 <li><a onclick="showSection('faqs')">FAQs</a></li>
-                <li><a onclick="connectHuman()">Support</a></li>
+                <li><a onclick="openSupport()">Support</a></li>
+                <li><a onclick="scrollToZip()" class="btn-primary">Check Rates</a></li>
             </ul>
-            <button class="btn-primary" onclick="scrollToZip()">
-                Get Started <i class="fas fa-arrow-right"></i>
-            </button>
             <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
-                <i class="fas fa-bars"></i>
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-container">
-            <div class="badge">
-                <i class="fas fa-fire"></i> Over 500,000+ customers switched
+    <!-- Mobile Menu -->
+    <div class="modal" id="mobileMenu" onclick="toggleMobileMenu()">
+        <div class="modal-content" style="max-width: 300px; margin-left: auto; height: 100vh; border-radius: 0;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="logo"><i class="fas fa-bolt"></i> Voltex</div>
+                <button onclick="toggleMobileMenu()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
-            <h1>Power Your Home For Less</h1>
-            <p class="hero-subtitle">Switch to Voltex Energy and save up to 30% on your electricity and gas bills. No enrollment fees, no cancellation charges, same reliable service.</p>
-            
-            <div class="zip-box">
-                <div class="loading-overlay" id="zipLoading">
-                    <div class="loader"></div>
-                    <p style="color: var(--accent); font-weight: 600;">Checking availability...</p>
-                </div>
-                <div class="input-group">
-                    <input type="text" class="form-control" id="zipInput" placeholder="Enter ZIP Code" maxlength="5">
-                    <button class="btn-primary" onclick="checkZip()" style="padding: 1.25rem 2.5rem; font-size: 1.1rem;">
-                        View Plans
-                    </button>
-                </div>
-                <div class="error-text" id="zipError">
-                    <i class="fas fa-exclamation-circle"></i> Please enter a valid ZIP code from our service area
-                </div>
+            <div class="modal-body">
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 1.5rem;"><a onclick="navigateMobile('home')" style="text-decoration: none; color: var(--text); font-size: 1.25rem; font-weight: 600;">Home</a></li>
+                    <li style="margin-bottom: 1.5rem;"><a onclick="navigateMobile('about')" style="text-decoration: none; color: var(--text); font-size: 1.25rem; font-weight: 600;">About Us</a></li>
+                    <li style="margin-bottom: 1.5rem;"><a onclick="navigateMobile('how')" style="text-decoration: none; color: var(--text); font-size: 1.25rem; font-weight: 600;">How It Works</a></li>
+                    <li style="margin-bottom: 1.5rem;"><a onclick="navigateMobile('faqs')" style="text-decoration: none; color: var(--text); font-size: 1.25rem; font-weight: 600;">FAQs</a></li>
+                    <li><a onclick="openSupport(); toggleMobileMenu();" style="text-decoration: none; color: var(--accent); font-size: 1.25rem; font-weight: 600;">Contact Support</a></li>
+                </ul>
             </div>
-
-            <div class="trust-badges">
-                <div class="trust-item"><i class="fas fa-shield-alt"></i> SSL Secure</div>
-                <div class="trust-item"><i class="fas fa-check-circle"></i> No Hidden Fees</div>
-                <div class="trust-item"><i class="fas fa-bolt"></i> Instant Switch</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats -->
-    <div class="stats">
-        <div class="stat-card">
-            <span class="stat-number">500K+</span>
-            <div style="color: var(--text-secondary);">Happy Customers</div>
-        </div>
-        <div class="stat-card">
-            <span class="stat-number">$240</span>
-            <div style="color: var(--text-secondary);">Avg. Annual Savings</div>
-        </div>
-        <div class="stat-card">
-            <span class="stat-number">4.9</span>
-            <div style="color: var(--text-secondary);">Customer Rating</div>
-        </div>
-        <div class="stat-card">
-            <span class="stat-number">15</span>
-            <div style="color: var(--text-secondary);">States Served</div>
         </div>
     </div>
 
-    <!-- Plans Section -->
-    <section class="plans-section" id="plansSection">
-        <div class="utility-bar">
-            <div class="utility-icon">
-                <i class="fas fa-lightbulb" id="utilityIcon"></i>
-            </div>
-            <div>
-                <div style="color: var(--text-secondary); font-size: 0.9rem;">Your Utility Delivery</div>
-                <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent);" id="utilityName">--</div>
-                <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">
-                    You'll continue receiving one bill from them while we supply your energy
+    <!-- Home Section -->
+    <div id="home-section" class="section active" style="display: block; max-width: 100%; padding: 0;">
+        
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-container">
+                <h1>Save Up To 30% On Your Energy Bills</h1>
+                <p class="hero-subtitle">Compare electricity and gas plans from top suppliers in your area. Switch in minutes, save for years.</p>
+                
+                <div class="zip-box">
+                    <div class="loading-overlay" id="zipLoading">
+                        <div class="spinner-large"></div>
+                        <p>Checking availability in your area...</p>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="zipInput" class="form-control" placeholder="Enter ZIP Code" maxlength="5">
+                        <button class="btn-primary" onclick="checkZipCode()" style="padding: 1rem 2rem; white-space: nowrap;">
+                            View Plans <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="error-text" id="zipError">
+                        <i class="fas fa-exclamation-circle"></i> Please enter a valid ZIP code from our service area
+                    </div>
+                    <p class="help-text">
+                        <i class="fas fa-shield-alt"></i> 256-bit SSL Secure &nbsp;|&nbsp; <i class="fas fa-check-circle"></i> No Obligation &nbsp;|&nbsp; <i class="fas fa-bolt"></i> Instant Results
+                    </p>
                 </div>
             </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>500K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>$240</h3>
+                    <p>Avg. Annual Savings</p>
+                </div>
+                <div class="stat-item">
+                    <h3>15</h3>
+                    <p>States Served</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.9/5</h3>
+                    <p>TrustScore</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Container (Hidden initially) -->
+        <div class="plans-container" id="plansContainer">
+            <div class="utility-bar">
+                <div class="utility-icon">
+                    <i class="fas fa-lightbulb" id="utilityIcon"></i>
+                </div>
+                <div class="utility-info">
+                    <h3 id="utilityName">Loading...</h3>
+                    <p id="utilityText">Your local utility delivery company. You'll continue to receive one bill from them.</p>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Available Plans in <span id="stateName">Your Area</span></h2>
+                <p>Choose from fixed-rate protection or flexible variable plans</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('electric')">
+                    <i class="fas fa-bolt"></i> Electricity
+                </button>
+                <button class="tab" onclick="switchTab('gas')">
+                    <i class="fas fa-fire"></i> Natural Gas
+                </button>
+            </div>
+
+            <div class="plans-grid" id="plansGrid">
+                <!-- Plans injected here -->
+            </div>
         </div>
 
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('electric')">
-                <i class="fas fa-bolt"></i> Electricity
+        <!-- How It Works -->
+        <section class="section" id="how-section" style="display: block; background: var(--bg-alt); max-width: 100%;">
+            <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Switching energy suppliers is easier than you think</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Compare Plans</h3>
+                        <p>Enter your ZIP code to see all available electricity and gas plans in your area with real-time pricing.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Choose & Enroll</h3>
+                        <p>Select the plan that fits your budget. Enroll online in less than 5 minutes with no service interruption.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Start Saving</h3>
+                        <p>We notify your utility of the switch. You keep the same delivery service but pay less for supply.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator -->
+        <section style="padding: 4rem 2rem;">
+            <div class="calculator-box">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;"><i class="fas fa-calculator"></i> Calculate Your Savings</h2>
+                <p>See how much you could save by switching to Voltex</p>
+                
+                <div class="calc-input-group">
+                    <input type="number" id="monthlyBill" placeholder="Current Monthly Bill ($)" min="50" max="1000">
+                    <select id="currentRate" style="padding: 1rem; border-radius: var(--radius); border: none; min-width: 200px;">
+                        <option value="0.14">Current Rate: ~14¢/kWh (National Avg)</option>
+                        <option value="0.12">Current Rate: ~12¢/kWh</option>
+                        <option value="0.16">Current Rate: ~16¢/kWh (High)</option>
+                    </select>
+                    <button class="btn-primary" onclick="calculateSavings()" style="background: white; color: var(--primary);">
+                        Calculate
+                    </button>
+                </div>
+
+                <div id="savingsResult" style="display: none;">
+                    <div class="savings-result">
+                        <div style="font-size: 1.1rem;">Your Estimated Annual Savings:</div>
+                        <div class="savings-amount" id="savingsAmount">$0</div>
+                        <div class="calculation-detail">
+                            Based on Voltex rate of <span id="voltexRate">8.9¢</span>/kWh vs your current estimated rate<br>
+                            *Savings vary based on actual usage and seasonal rates
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section" id="testimonials-section" style="display: block; background: white;">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Real reviews from real savers across the country</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Made the switch 3 months ago and already saved over $80 on my electric bill. The process was seamless and customer service is excellent."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">MK</div>
+                        <div class="author-info"><div>Michael K.</div><div>Columbus, OH</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Best decision for our household! Fixed rate means no surprises during summer heat waves. Highly recommend Voltex."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">SR</div>
+                        <div class="author-info"><div>Sarah R.</div><div>Houston, TX</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Love the green energy option! Helping the planet while saving $200+ per year. Can't beat that combo."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">DJ</div>
+                        <div class="author-info"><div>David J.</div><div>Philadelphia, PA</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="testimonial-text">"Customer service helped me pick the right plan for my apartment. First bill was $40 less than usual!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">AP</div>
+                        <div class="author-info"><div>Amanda P.</div><div>Chicago, IL</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Switched both electric and gas. The online portal makes it easy to track savings. Very impressed!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">RT</div>
+                        <div class="author-info"><div>Robert T.</div><div>Baltimore, MD</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"As a senior on fixed income, every dollar counts. Voltex helped me save $30/month on my gas bill."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">EL</div>
+                        <div class="author-info"><div>Eleanor L.</div><div>Pittsburgh, PA</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"No interruption in service, same utility company delivers, just cheaper rates. Wish I switched sooner!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">JC</div>
+                        <div class="author-info"><div>James C.</div><div>Newark, NJ</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="testimonial-text">"Great rates for my small business. The commercial team was very helpful setting up our account."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">LW</div>
+                        <div class="author-info"><div>Lisa W.</div><div>Boston, MA</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview -->
+        <section style="padding: 4rem 2rem; background: var(--bg-alt);">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Why Voltex Energy?</h2>
+                <p style="font-size: 1.125rem; color: var(--text-light); margin-bottom: 2rem;">
+                    Since 2010, we've helped over 500,000 customers take control of their energy costs. 
+                    We work with your existing utility to deliver the same reliable service at lower rates.
+                </p>
+                <button class="btn-primary" onclick="showSection('about')">Learn More About Us</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Section -->
+    <div id="about-section" class="section">
+        <div style="max-width: 800px;">
+            <h1 style="font-size: 3rem; margin-bottom: 2rem;">About Voltex Energy</h1>
+            <p style="font-size: 1.125rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                Founded in 2010, Voltex Energy has grown to become one of the nation's leading retail energy suppliers. 
+                We serve residential and commercial customers across 15 states, providing affordable electricity and natural gas plans.
+            </p>
+            <p style="font-size: 1.125rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                Our mission is simple: provide transparent pricing, exceptional customer service, and innovative energy solutions 
+                that help you save money while reducing your environmental impact.
+            </p>
+            <h3 style="margin: 2rem 0 1rem;">Our Commitment</h3>
+            <ul style="margin-left: 2rem; color: var(--text-light);">
+                <li style="margin-bottom: 0.5rem;">No hidden fees or surprise charges</li>
+                <li style="margin-bottom: 0.5rem;">Easy-to-understand pricing</li>
+                <li style="margin-bottom: 0.5rem;">Award-winning customer service</li>
+                <li style="margin-bottom: 0.5rem;">Green energy options available</li>
+            </ul>
+            <button class="btn-primary" onclick="showSection('home')" style="margin-top: 2rem;">
+                <i class="fas fa-arrow-left"></i> Back to Home
             </button>
-            <button class="tab" onclick="switchTab('gas')">
-                <i class="fas fa-fire"></i> Natural Gas
-            </button>
         </div>
+    </div>
 
-        <div class="plans-grid" id="plansGrid">
-            <!-- Plans injected here -->
+    <!-- How It Works Section -->
+    <div id="how-section" class="section" style="max-width: 100%; padding: 0;">
+        <div style="padding: 6rem 2rem; background: var(--bg-alt);">
+            <div class="section-title">
+                <h2>How Switching Works</h2>
+                <p>It's easier than you think</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: white; padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow); margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> Same Delivery, Better Rates</h3>
+                    <p>Your local utility company still delivers energy to your home through the same wires and pipes. Only the supply portion of your bill changes to Voltex.</p>
+                </div>
+                <div style="background: white; padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow); margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> One Bill, No Hassle</h3>
+                    <p>In most cases, you'll continue to receive one bill from your utility company. Our charges appear as a line item - no separate bills to worry about.</p>
+                </div>
+                <div style="background: white; padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow);">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--accent);"></i> No Service Interruption</h3>
+                    <p>The switch happens automatically behind the scenes. You won't lose power or gas during the transition period.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary" onclick="showSection('home')">Check Availability</button>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <div class="section-header">
-            <h2>Trusted by Thousands</h2>
-            <p style="color: var(--text-secondary);">See what our customers are saying</p>
+    <!-- FAQs Section -->
+    <div id="faqs-section" class="section">
+        <h1 style="font-size: 3rem; margin-bottom: 3rem; text-align: center;">Frequently Asked Questions</h1>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <details style="background: white; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 1rem; box-shadow: var(--shadow); border: 1px solid var(--border);">
+                <summary style="font-weight: 700; color: var(--primary); cursor: pointer; outline: none;">Will my service be interrupted when I switch?</summary>
+                <p style="margin-top: 1rem; color: var(--text-light);">No. Your local utility continues to deliver energy through the same infrastructure. Only the supplier name on your bill changes.</p>
+            </details>
+            <details style="background: white; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 1rem; box-shadow: var(--shadow); border: 1px solid var(--border);">
+                <summary style="font-weight: 700; color: var(--primary); cursor: pointer; outline: none;">Are there any fees to switch?</summary>
+                <p style="margin-top: 1rem; color: var(--text-light);">Voltex never charges switching or enrollment fees. Some utilities charge a small processing fee (usually $5-10), but this varies by location.</p>
+            </details>
+            <details style="background: white; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 1rem; box-shadow: var(--shadow); border: 1px solid var(--border);">
+                <summary style="font-weight: 700; color: var(--primary); cursor: pointer; outline: none;">What happens when my fixed rate contract ends?</summary>
+                <p style="margin-top: 1rem; color: var(--text-light);">We'll notify you 30 days before expiration with renewal options. If you don't choose a new plan, you'll roll over to a month-to-month variable rate.</p>
+            </details>
+            <details style="background: white; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 1rem; box-shadow: var(--shadow); border: 1px solid var(--border);">
+                <summary style="font-weight: 700; color: var(--primary); cursor: pointer; outline: none;">Who do I call if the power goes out?</summary>
+                <p style="margin-top: 1rem; color: var(--text-light);">Always call your local utility for outages and emergencies. They maintain the power lines and infrastructure. Voltex only handles the supply portion.</p>
+            </details>
         </div>
-        <div class="testimonial-grid" id="testimonialGrid">
-            <!-- Injected by JS -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn-primary" onclick="showSection('home')">Back to Home</button>
         </div>
-    </section>
+    </div>
 
     <!-- Enrollment Section -->
-    <section class="enrollment-section" id="enrollmentSection">
+    <div id="enrollment-section" class="enrollment-section">
         <div class="enroll-card">
             <div class="enroll-header">
                 <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Complete Your Enrollment</h2>
-                <p style="color: var(--text-secondary);">You're minutes away from savings</p>
+                <p>You're minutes away from savings</p>
                 
-                <div class="step-indicator">
-                    <div class="step-dot active" id="step1ind">
+                <div class="enroll-steps">
+                    <div class="step-indicator active" id="ind-step1">
                         <div class="step-circle">1</div>
-                        <span style="font-size: 0.8rem;">Personal</span>
+                        <span>Personal</span>
                     </div>
-                    <div class="step-dot" id="step2ind">
+                    <div class="step-indicator" id="ind-step2">
                         <div class="step-circle">2</div>
-                        <span style="font-size: 0.8rem;">Service</span>
+                        <span>Service</span>
                     </div>
-                    <div class="step-dot" id="step3ind">
+                    <div class="step-indicator" id="ind-step3">
                         <div class="step-circle">3</div>
-                        <span style="font-size: 0.8rem;">Confirm</span>
+                        <span>Confirm</span>
                     </div>
                 </div>
             </div>
 
             <div class="enroll-body">
-                <div class="form-step active" id="enrollStep1">
-                    <form onsubmit="event.preventDefault(); goToStep(2);">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>First Name</label>
-                                <input type="text" class="form-control" id="fname" required placeholder="John">
+                <!-- Step 1 -->
+                <div class="form-step active" id="step1">
+                    <div class="review-box" style="margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 0.875rem; color: var(--text-light);">Selected Plan</div>
+                                <div style="font-weight: 700; color: var(--primary); font-size: 1.25rem;" id="enroll-plan-name">--</div>
                             </div>
-                            <div class="form-group">
-                                <label>Last Name</label>
-                                <input type="text" class="form-control" id="lname" required placeholder="Doe">
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent);" id="enroll-plan-rate">--</div>
                             </div>
                         </div>
-                        <div class="form-group full">
-                            <label>Email Address</label>
-                            <input type="email" class="form-control" id="email" required placeholder="john@example.com">
-                        </div>
-                        <div class="form-row">
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); goToStep2();">
+                        <div class="form-grid">
                             <div class="form-group">
-                                <label>Phone Number</label>
-                                <input type="tel" class="form-control" id="phone" required placeholder="(555) 123-4567">
+                                <label>First Name *</label>
+                                <input type="text" id="fname" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" id="lname" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>Email Address *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" id="phone" required>
                             </div>
                             <div class="form-group">
                                 <label>ZIP Code</label>
-                                <input type="text" class="form-control" id="enrollZip" readonly style="background: rgba(255,255,255,0.05);">
+                                <input type="text" id="enroll-zip" disabled style="background: var(--bg-alt);">
                             </div>
                         </div>
                         <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
@@ -1225,399 +1382,324 @@
                     </form>
                 </div>
 
-                <div class="form-step" id="enrollStep2">
-                    <form onsubmit="event.preventDefault(); goToStep(3);">
-                        <div class="form-group full">
-                            <label>Service Address</label>
-                            <input type="text" class="form-control" id="address" required placeholder="123 Main Street">
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>City</label>
-                                <input type="text" class="form-control" id="city" required>
+                <!-- Step 2 -->
+                <div class="form-step" id="step2">
+                    <form onsubmit="event.preventDefault(); goToStep3();">
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Service Address *</label>
+                                <input type="text" id="address" required placeholder="Street Address">
                             </div>
                             <div class="form-group">
-                                <label>Utility Account Number</label>
-                                <input type="text" class="form-control" id="accountNum" required placeholder="Found on your bill">
+                                <label>City *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Utility Account Number *</label>
+                                <input type="text" id="account-num" required placeholder="Found on your bill">
                             </div>
                         </div>
                         <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                            <button type="button" class="btn-primary" onclick="goToStep(1)" style="flex: 1; background: transparent; border: 2px solid var(--accent);">
-                                Back
-                            </button>
-                            <button type="submit" class="btn-primary" style="flex: 2;">
-                                Review Order
-                            </button>
+                            <button type="button" class="btn-outline" onclick="goToStep1()" style="flex: 1;">Back</button>
+                            <button type="submit" class="btn-primary" style="flex: 2;">Review Order</button>
                         </div>
                     </form>
                 </div>
 
-                <div class="form-step" id="enrollStep3">
-                    <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px; margin-bottom: 2rem;">
-                        <h3 style="margin-bottom: 1.5rem; color: var(--accent);">Order Summary</h3>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                            <span style="color: var(--text-secondary);">Plan</span>
-                            <span style="font-weight: 600;" id="reviewPlan">--</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                            <span style="color: var(--text-secondary);">Rate</span>
-                            <span style="font-weight: 600; color: var(--accent);" id="reviewRate">--</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                            <span style="color: var(--text-secondary);">Name</span>
-                            <span id="reviewName">--</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                            <span style="color: var(--text-secondary);">Account #</span>
-                            <span id="reviewAccount">--</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 700;">
-                            <span>Expected Start</span>
-                            <span style="color: var(--accent);" id="reviewDate">--</span>
-                        </div>
+                <!-- Step 3 -->
+                <div class="form-step" id="step3">
+                    <div class="review-box">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Order Summary</h3>
+                        <div class="review-row"><span>Plan</span><span id="review-plan">--</span></div>
+                        <div class="review-row"><span>Rate</span><span id="review-rate">--</span></div>
+                        <div class="review-row"><span>Name</span><span id="review-name">--</span></div>
+                        <div class="review-row"><span>Address</span><span id="review-address">--</span></div>
+                        <div class="review-row"><span>Account #</span><span id="review-account">--</span></div>
+                        <div class="review-row"><span>Start Date</span><span id="review-date">--</span></div>
                     </div>
                     <div style="display: flex; gap: 1rem;">
-                        <button class="btn-primary" onclick="goToStep(2)" style="flex: 1; background: transparent; border: 2px solid var(--accent);">
-                            Edit
-                        </button>
-                        <button class="btn-primary" onclick="submitEnrollment()" style="flex: 2;" id="finalSubmit">
+                        <button class="btn-outline" onclick="goToStep2()" style="flex: 1;">Edit</button>
+                        <button class="btn-primary" onclick="submitEnrollment()" style="flex: 2;" id="final-submit">
                             Complete Enrollment <i class="fas fa-check"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="form-step" id="enrollSuccess" style="text-align: center;">
-                    <div style="width: 80px; height: 80px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 2rem; box-shadow: 0 0 30px rgba(0,200,83,0.3);">
+                <!-- Success -->
+                <div class="form-step" id="success-step" style="text-align: center; padding: 3rem;">
+                    <div style="width: 80px; height: 80px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 2rem;">
                         <i class="fas fa-check"></i>
                     </div>
-                    <h2 style="margin-bottom: 1rem;">Welcome to Voltex!</h2>
-                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Confirmation: <strong style="color: var(--accent); font-size: 1.25rem;" id="confNumber">--</strong></p>
-                    <p style="margin-bottom: 2rem;">Check your email for next steps. A representative will contact you within 24 hours.</p>
-                    <button class="btn-primary" onclick="resetApp()">Back to Home</button>
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Enrollment Successful!</h2>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Confirmation #: <strong id="conf-num" style="color: var(--primary); font-size: 1.25rem;">--</strong></p>
+                    <p style="margin-bottom: 2rem;">Welcome to Voltex Energy! Check your email for enrollment details.</p>
+                    <button class="btn-primary" onclick="resetAll()">Return to Home</button>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+
+    <!-- Support Modal -->
+    <div class="modal" id="support-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-headset"></i> Contact Support</h2>
+                <button onclick="closeSupport()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="support-form" onsubmit="event.preventDefault(); submitSupport();">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="support-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="support-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea id="support-msg" required placeholder="How can we help you today?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;" id="support-btn">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div id="support-success" style="display: none; text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-check-circle"></i></div>
+                    <h3 style="color: var(--primary);">Message Sent!</h3>
+                    <p>We'll respond within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="footer-grid">
             <div class="footer-section">
                 <h3><i class="fas fa-bolt"></i> Voltex Energy</h3>
-                <p style="color: var(--text-secondary);">Powering homes and businesses with affordable, reliable energy since 2010.</p>
+                <p style="color: rgba(255,255,255,0.8);">Providing affordable energy solutions since 2010. Serving residential and commercial customers across America.</p>
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
-                <a onclick="showSection('home')">Home</a>
-                <a onclick="showSection('testimonials')">Reviews</a>
-                <a onclick="showSection('faqs')">FAQs</a>
+                <ul>
+                    <li><a onclick="showSection('home')">Home</a></li>
+                    <li><a onclick="showSection('about')">About Us</a></li>
+                    <li><a onclick="showSection('how')">How It Works</a></li>
+                    <li><a onclick="showSection('faqs')">FAQs</a></li>
+                </ul>
             </div>
             <div class="footer-section">
                 <h3>Support</h3>
-                <a onclick="connectHuman()">Live Chat</a>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms</a>
+                <ul>
+                    <li><a onclick="openSupport()">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
             </div>
             <div class="footer-section">
                 <h3>Contact</h3>
-                <a href="#"><i class="fas fa-phone"></i> 1-800-VOLTEX</a>
-                <a href="#"><i class="fas fa-envelope"></i> help@voltex.com</a>
+                <ul>
+                    <li style="color: rgba(255,255,255,0.8);"><i class="fas fa-phone"></i> 1-800-VOLTEX</li>
+                    <li style="color: rgba(255,255,255,0.8);"><i class="fas fa-envelope"></i> help@voltex.com</li>
+                </ul>
             </div>
         </div>
-        <div style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-secondary);">
-            © 2024 Voltex Energy. All rights reserved.
+        <div class="footer-bottom">
+            <p>&copy; 2024 Voltex Energy LLC. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Tawk.to Script -->
-    <script type="text/javascript">
-        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-        (function(){
-        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-        s1.async=true;
-        s1.src='https://embed.tawk.to/697fc4a7fd3ee61c36a8703a/1jgdhgc2o';
-        s1.charset='UTF-8';
-        s1.setAttribute('crossorigin','*');
-        s0.parentNode.insertBefore(s1,s0);
-        })();
-    </script>
-
     <script>
-        // AI Chat Bot Logic
-        const chatBody = document.getElementById('chatBody');
-        const chatInput = document.getElementById('chatInput');
-        const aiResponses = {
-            'rates': "I'd be happy to help you check rates! Please enter your ZIP code on our main page to see customized plans for your area. Would you like me to scroll you to the ZIP checker?",
-            'price': "Our rates vary by location, but customers typically save 20-30%! Enter your ZIP code at the top to see specific rates for your area.",
-            'switch': "Switching is easy! 1) Enter your ZIP code 2) Choose a plan 3) Fill out the enrollment form. We handle the rest with your utility - no service interruption!",
-            'how': "Switching takes 3 simple steps: Check availability with your ZIP, select your plan, and complete enrollment online. Your service continues uninterrupted!",
-            'contact': "You can reach us at 1-800-VOLTEX (24/7) or email help@voltex.com. Would you like me to connect you with a human agent now?",
-            'support': "I'm here to help! For complex issues, I can connect you to our human support team. Type 'human' to speak with an agent.",
-            'human': "Connecting you to our support team...",
-            'help': "I can help with rates, switching process, or technical questions. What would you like to know?",
-            'enroll': "To enroll, please enter your ZIP code on our homepage to see available plans, then click 'Select Plan' to start the process!",
-            'bill': "You'll continue to receive one bill from your utility company. Our charges will appear as a line item for energy supply."
-        };
-
-        function toggleChat() {
-            const chat = document.getElementById('aiChat');
-            const toggle = document.getElementById('chatToggle');
-            chat.classList.toggle('active');
-            toggle.classList.toggle('active');
-            
-            if (chat.classList.contains('active')) {
-                // Check if Tawk.to is loaded, hide it initially
-                if (window.Tawk_API) {
-                    window.Tawk_API.hideWidget();
-                }
-            }
-        }
-
-        function sendQuick(text) {
-            addMessage(text, 'user');
-            processAI(text);
-        }
-
-        function sendMessage() {
-            const text = chatInput.value.trim();
-            if (!text) return;
-            
-            addMessage(text, 'user');
-            chatInput.value = '';
-            processAI(text);
-        }
-
-        function addMessage(text, sender) {
-            const div = document.createElement('div');
-            div.className = `message ${sender}`;
-            div.textContent = text;
-            div.style.animation = 'fadeIn 0.3s ease';
-            chatBody.appendChild(div);
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
-
-        function showTyping() {
-            const typing = document.createElement('div');
-            typing.className = 'typing-indicator';
-            typing.id = 'typing';
-            typing.innerHTML = '<span></span><span></span><span></span>';
-            chatBody.appendChild(typing);
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
-
-        function hideTyping() {
-            const typing = document.getElementById('typing');
-            if (typing) typing.remove();
-        }
-
-        function addQuickReplies(replies) {
-            const div = document.createElement('div');
-            div.className = 'quick-replies';
-            div.style.marginTop = '10px';
-            replies.forEach(reply => {
-                const btn = document.createElement('button');
-                btn.className = 'quick-btn';
-                btn.textContent = reply;
-                btn.onclick = () => sendQuick(reply);
-                div.appendChild(btn);
-            });
-            return div;
-        }
-
-        function connectHuman() {
-            // Show AI chat first
-            toggleChat();
-            // Then transfer to Tawk.to
-            setTimeout(() => {
-                addMessage("Connecting you to a live agent...", 'bot');
-                setTimeout(() => {
-                    if (window.Tawk_API) {
-                        window.Tawk_API.showWidget();
-                        window.Tawk_API.maximize();
-                        toggleChat(); // Hide AI chat
-                    }
-                }, 1500);
-            }, 500);
-        }
-
-        function processAI(userText) {
-            showTyping();
-            
-            setTimeout(() => {
-                hideTyping();
-                const text = userText.toLowerCase();
-                let response = '';
-                let quickReplies = [];
-                
-                if (text.includes('rate') || text.includes('price') || text.includes('cost')) {
-                    response = aiResponses['rates'];
-                    quickReplies = ['Enter ZIP Code', 'See Plans', 'Talk to Human'];
-                } else if (text.includes('switch') || text.includes('how') || text.includes('process')) {
-                    response = aiResponses['switch'];
-                    quickReplies = ['Check ZIP', 'View Plans', 'Contact Support'];
-                } else if (text.includes('contact') || text.includes('phone') || text.includes('email') || text === 'human') {
-                    response = aiResponses['human'];
-                    connectHuman();
-                    return;
-                } else if (text.includes('help') || text.includes('question')) {
-                    response = aiResponses['help'];
-                    quickReplies = ['Check Rates', 'How to Switch', 'Contact Us'];
-                } else if (text.includes('enroll') || text.includes('sign')) {
-                    response = aiResponses['enroll'];
-                    quickReplies = ['Enter ZIP', 'View Plans'];
-                } else if (text.includes('bill')) {
-                    response = aiResponses['bill'];
-                    quickReplies = ['How to Switch', 'Contact Support'];
-                } else {
-                    response = "I'm not sure I understand. I can help with: checking rates, explaining the switching process, or connecting you to support. What would you like to do?";
-                    quickReplies = ['Check Rates', 'How to Switch', 'Talk to Human'];
-                }
-                
-                const botMsg = document.createElement('div');
-                botMsg.className = 'message bot';
-                botMsg.textContent = response;
-                
-                if (quickReplies.length > 0) {
-                    botMsg.appendChild(addQuickReplies(quickReplies));
-                }
-                
-                chatBody.appendChild(botMsg);
-                chatBody.scrollTop = chatBody.scrollHeight;
-                
-            }, 1000 + Math.random() * 500); // Random typing delay 1-1.5s
-        }
-
-        // State Data with Realistic Rates
+        // State-specific data with realistic rates
         const stateData = {
-            'OH': { name: 'Ohio', electric: { utility: 'AEP Ohio', fixed12: 8.2, fixed24: 7.8, var: 9.1 }, gas: { utility: 'Columbia Gas', fixed12: 0.89, fixed24: 0.85, var: 0.95 } },
-            'PA': { name: 'Pennsylvania', electric: { utility: 'PECO Energy', fixed12: 9.1, fixed24: 8.7, var: 10.2 }, gas: { utility: 'PGW', fixed12: 0.95, fixed24: 0.91, var: 1.02 } },
-            'TX': { name: 'Texas', electric: { utility: 'Oncor Electric', fixed12: 7.8, fixed24: 7.4, var: 8.9 }, gas: { utility: 'Atmos Energy', fixed12: 0.82, fixed24: 0.78, var: 0.88 } },
-            'CA': { name: 'California', electric: { utility: 'PG&E', fixed12: 12.5, fixed24: 12.1, var: 13.8 }, gas: { utility: 'PG&E Gas', fixed12: 1.25, fixed24: 1.21, var: 1.35 } },
-            'IL': { name: 'Illinois', electric: { utility: 'ComEd', fixed12: 8.9, fixed24: 8.5, var: 9.6 }, gas: { utility: 'Nicor Gas', fixed12: 0.91, fixed24: 0.87, var: 0.98 } },
-            'NY': { name: 'New York', electric: { utility: 'Con Edison', fixed12: 11.2, fixed24: 10.8, var: 12.5 }, gas: { utility: 'National Grid', fixed12: 1.15, fixed24: 1.11, var: 1.25 } }
+            'OH': { 
+                name: 'Ohio', 
+                utilities: { electric: 'AEP Ohio', gas: 'Columbia Gas of Ohio' },
+                rates: { electric: { fixed12: 8.2, fixed24: 7.9, variable: 8.9 }, gas: { fixed12: 0.89, fixed24: 0.85, variable: 0.95 } }
+            },
+            'PA': { 
+                name: 'Pennsylvania', 
+                utilities: { electric: 'PECO Energy', gas: 'Philadelphia Gas Works' },
+                rates: { electric: { fixed12: 9.1, fixed24: 8.8, variable: 9.8 }, gas: { fixed12: 0.95, fixed24: 0.91, variable: 1.02 } }
+            },
+            'TX': { 
+                name: 'Texas', 
+                utilities: { electric: 'Oncor Electric', gas: 'Atmos Energy' },
+                rates: { electric: { fixed12: 7.8, fixed24: 7.5, variable: 8.4 }, gas: { fixed12: 0.82, fixed24: 0.79, variable: 0.88 } }
+            },
+            'CA': { 
+                name: 'California', 
+                utilities: { electric: 'PG&E', gas: 'PG&E Gas' },
+                rates: { electric: { fixed12: 12.5, fixed24: 12.1, variable: 13.2 }, gas: { fixed12: 1.25, fixed24: 1.21, variable: 1.35 } }
+            },
+            'IL': { 
+                name: 'Illinois', 
+                utilities: { electric: 'ComEd', gas: 'Nicor Gas' },
+                rates: { electric: { fixed12: 8.9, fixed24: 8.6, variable: 9.5 }, gas: { fixed12: 0.91, fixed24: 0.87, variable: 0.98 } }
+            },
+            'NJ': { 
+                name: 'New Jersey', 
+                utilities: { electric: 'PSE&G', gas: 'PSE&G Gas' },
+                rates: { electric: { fixed12: 9.5, fixed24: 9.2, variable: 10.1 }, gas: { fixed12: 0.98, fixed24: 0.94, variable: 1.05 } }
+            },
+            'MD': { 
+                name: 'Maryland', 
+                utilities: { electric: 'BGE', gas: 'BGE Gas' },
+                rates: { electric: { fixed12: 9.8, fixed24: 9.5, variable: 10.4 }, gas: { fixed12: 1.02, fixed24: 0.98, variable: 1.08 } }
+            },
+            'MI': { 
+                name: 'Michigan', 
+                utilities: { electric: 'DTE Energy', gas: 'Consumers Energy' },
+                rates: { electric: { fixed12: 9.2, fixed24: 8.9, variable: 9.8 }, gas: { fixed12: 0.94, fixed24: 0.90, variable: 1.00 } }
+            },
+            'NY': { 
+                name: 'New York', 
+                utilities: { electric: 'Con Edison', gas: 'National Grid' },
+                rates: { electric: { fixed12: 11.2, fixed24: 10.9, variable: 11.8 }, gas: { fixed12: 1.15, fixed24: 1.11, variable: 1.22 } }
+            },
+            'MA': { 
+                name: 'Massachusetts', 
+                utilities: { electric: 'Eversource', gas: 'Eversource Gas' },
+                rates: { electric: { fixed12: 10.8, fixed24: 10.5, variable: 11.2 }, gas: { fixed12: 1.12, fixed24: 1.08, variable: 1.18 } }
+            }
         };
 
         const zipRanges = {
             'OH': [43000, 45999], 'PA': [15000, 19699], 'TX': [75000, 79999],
-            'CA': [90000, 96199], 'IL': [60000, 62999], 'NY': [10000, 14999]
+            'CA': [90000, 96199], 'IL': [60000, 62999], 'NJ': [7000, 8999],
+            'MD': [20600, 21999], 'MI': [48000, 49999], 'NY': [10000, 14999],
+            'MA': [1000, 2799]
         };
 
         let currentState = '';
         let currentZip = '';
         let currentPlan = null;
-        let currentType = 'electric';
+        let enrollmentStep = 1;
 
-        // Initialize Testimonials
-        const testimonials = [
-            { name: 'Michael K.', city: 'Columbus, OH', text: 'Switched last month and saved $82 already! Process was seamless.', initials: 'MK' },
-            { name: 'Sarah R.', city: 'Houston, TX', text: 'Best decision! Fixed rate protects from summer price spikes.', initials: 'SR' },
-            { name: 'David J.', city: 'Philadelphia, PA', text: 'Love the green energy option. Saving $200+ yearly!', initials: 'DJ' },
-            { name: 'Amanda P.', city: 'Chicago, IL', text: 'Customer service helped pick the right plan. First bill was $40 less!', initials: 'AP' },
-            { name: 'Robert T.', city: 'Baltimore, MD', text: 'Switched both electric and gas. Online portal is great!', initials: 'RT' },
-            { name: 'Eleanor L.', city: 'Pittsburgh, PA', text: 'As a senior on fixed income, every dollar counts. Saved $30/month.', initials: 'EL' },
-            { name: 'James C.', city: 'Newark, NJ', text: 'No interruption, same utility, just cheaper rates. Wish I switched sooner!', initials: 'JC' },
-            { name: 'Lisa W.', city: 'Boston, MA', text: 'Great rates for my business. Commercial team was helpful!', initials: 'LW' }
-        ];
-
-        function initTestimonials() {
-            const grid = document.getElementById('testimonialGrid');
-            grid.innerHTML = testimonials.map(t => `
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">"${t.text}"</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">${t.initials}</div>
-                        <div>
-                            <div style="font-weight: 700;">${t.name}</div>
-                            <div style="font-size: 0.875rem; color: var(--text-secondary);">${t.city}</div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.className = 'toast show ' + type;
+            toast.querySelector('span').textContent = msg;
+            setTimeout(() => toast.classList.remove('show'), 3000);
         }
 
-        function checkZip() {
+        function checkZipCode() {
             const input = document.getElementById('zipInput');
             const error = document.getElementById('zipError');
             const loading = document.getElementById('zipLoading');
-            const zip = parseInt(input.value);
+            const zip = parseInt(input.value.trim());
 
             if (!/^\d{5}$/.test(input.value)) {
                 input.classList.add('error');
                 error.style.display = 'block';
+                showToast('Enter a valid 5-digit ZIP', 'error');
                 return;
             }
 
-            let found = null;
+            // Find state
+            let foundState = null;
             for (const [state, range] of Object.entries(zipRanges)) {
                 if (zip >= range[0] && zip <= range[1]) {
-                    found = state;
+                    foundState = state;
                     break;
                 }
             }
 
-            if (!found) {
+            if (!foundState) {
                 input.classList.add('error');
                 error.style.display = 'block';
-                alert('Service not available in your area yet. We currently serve OH, PA, TX, CA, IL, NY.');
+                showToast('Service not available in your area yet', 'error');
                 return;
             }
 
+            // Show loading
             loading.classList.add('show');
             
             setTimeout(() => {
                 loading.classList.remove('show');
                 input.classList.remove('error');
                 error.style.display = 'none';
-                currentState = found;
+                
+                currentState = foundState;
                 currentZip = input.value;
                 
-                document.getElementById('utilityName').textContent = stateData[found].electric.utility;
-                document.getElementById('enrollZip').value = currentZip;
+                // Update UI
+                document.getElementById('stateName').textContent = stateData[foundState].name;
+                document.getElementById('enroll-zip').value = currentZip;
                 
-                document.getElementById('plansSection').classList.add('active');
-                document.getElementById('plansSection').scrollIntoView({ behavior: 'smooth' });
+                // Show plans section
+                document.getElementById('plansContainer').classList.add('active');
+                document.getElementById('plansContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 
-                renderPlans();
-            }, 1000);
+                showToast(`Great! We service ${stateData[foundState].name}`);
+                
+                // Load initial plans (electric)
+                loadPlans('electric');
+            }, 800); // 0.8 second loading delay
         }
 
-        function renderPlans() {
-            const data = stateData[currentState][currentType];
-            const isElectric = currentType === 'electric';
+        function loadPlans(type) {
+            const state = stateData[currentState];
+            const rates = state.rates[type];
+            const isElectric = type === 'electric';
             const unit = isElectric ? '¢/kWh' : '$/therm';
-            const baseline = isElectric ? 13 : 1.10; // National avg for comparison
+            const utility = isElectric ? state.utilities.electric : state.utilities.gas;
+            
+            // Update utility bar
+            document.getElementById('utilityIcon').className = isElectric ? 'fas fa-lightbulb' : 'fas fa-fire';
+            document.getElementById('utilityName').textContent = utility;
+            document.getElementById('utilityText').textContent = `Your local ${isElectric ? 'electric' : 'gas'} utility delivery company`;
+            
+            // Calculate savings comparison (vs 14¢ for electric, $1.10 for gas as baseline)
+            const baseline = isElectric ? 14 : 1.10;
             
             const plans = [
-                { name: isElectric ? 'Green Fixed 12' : 'Secure Gas 12', type: '12 Month Fixed', rate: data.fixed12, popular: false, savings: Math.round(((baseline - data.fixed12/100) / (baseline)) * 100) },
-                { name: isElectric ? 'Green Fixed 24' : 'Secure Gas 24', type: '24 Month Fixed', rate: data.fixed24, popular: true, savings: Math.round(((baseline - data.fixed24/100) / (baseline)) * 100) },
-                { name: isElectric ? 'Flex Variable' : 'Variable Plan', type: 'Month-to-Month', rate: data.var, popular: false, savings: Math.round(((baseline - data.var/100) / (baseline)) * 100) }
+                { 
+                    name: isElectric ? 'Green Fixed 12' : 'Secure Gas 12', 
+                    type: '12 Month Fixed', 
+                    rate: rates.fixed12, 
+                    popular: false,
+                    savings: Math.round(((baseline - rates.fixed12) / baseline) * 100)
+                },
+                { 
+                    name: isElectric ? 'Green Fixed 24' : 'Secure Gas 24', 
+                    type: '24 Month Fixed', 
+                    rate: rates.fixed24, 
+                    popular: true,
+                    savings: Math.round(((baseline - rates.fixed24) / baseline) * 100)
+                },
+                { 
+                    name: isElectric ? 'Flex Variable' : 'Variable Plan', 
+                    type: 'Month-to-Month', 
+                    rate: rates.variable, 
+                    popular: false,
+                    savings: Math.round(((baseline - rates.variable) / baseline) * 100)
+                }
             ];
 
-            document.getElementById('plansGrid').innerHTML = plans.map(p => `
-                <div class="plan-card ${p.popular ? 'featured' : ''}">
-                    ${p.popular ? '<div class="popular-badge">Most Popular</div>' : ''}
-                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">${p.name}</h3>
-                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">${p.type}</p>
-                    
+            const grid = document.getElementById('plansGrid');
+            grid.innerHTML = plans.map(plan => `
+                <div class="plan-card ${plan.popular ? 'featured' : ''}" style="animation: fadeIn 0.5s ease;">
+                    ${plan.popular ? '<div class="badge-popular">Best Value</div>' : ''}
+                    <div class="plan-name">${plan.name}</div>
+                    <div class="plan-type">${plan.type}</div>
                     <div class="price-tag">
-                        <div class="price">${p.rate}<span>${unit}</span></div>
-                        <div class="savings-badge">
-                            <i class="fas fa-arrow-down"></i> Save ${p.savings}% vs utility
+                        <div class="price">${plan.rate}<span>${unit}</span></div>
+                        <div class="savings-highlight">
+                            <i class="fas fa-arrow-down"></i> Save ${plan.savings}% vs utility
                         </div>
                     </div>
-                    
                     <ul class="features-list">
-                        <li><i class="fas fa-check-circle"></i> ${p.popular ? 'Best Rate Guarantee' : 'Competitive Pricing'}</li>
-                        <li><i class="fas fa-check-circle"></i> No Enrollment Fees</li>
-                        <li><i class="fas fa-check-circle"></i> ${isElectric ? '100% Renewable Available' : 'Reliable Supply'}</li>
-                        <li><i class="fas fa-check-circle"></i> Online Account Access</li>
-                        <li><i class="fas fa-check-circle"></i> ${p.type.includes('Fixed') ? 'Price Protection' : 'Cancel Anytime'}</li>
+                        <li><i class="fas fa-check-circle"></i> ${plan.popular ? 'Lowest Rate Guarantee' : 'Competitive Rate'}</li>
+                        <li><i class="fas fa-check-circle"></i> No Setup Fees</li>
+                        <li><i class="fas fa-check-circle"></i> ${type === 'electric' ? '100% Renewable Option' : 'Reliable Supply'}</li>
+                        <li><i class="fas fa-check-circle"></i> Online Account Management</li>
+                        <li><i class="fas fa-check-circle"></i> ${plan.type.includes('Fixed') ? 'Price Protection' : 'No Cancellation Fee'}</li>
                     </ul>
-                    
-                    <button class="btn-primary" style="width: 100%;" onclick="selectPlan('${p.name}', '${p.rate}${unit}')">
+                    <button class="btn-primary" style="width: 100%;" onclick="selectPlan('${plan.name}', '${plan.type}', '${plan.rate}${unit}')">
                         Select Plan <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
@@ -1625,47 +1707,65 @@
         }
 
         function switchTab(type) {
-            currentType = type;
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             event.target.closest('.tab').classList.add('active');
-            
-            document.getElementById('utilityIcon').className = type === 'electric' ? 'fas fa-lightbulb' : 'fas fa-fire';
-            document.getElementById('utilityName').textContent = stateData[currentState][type].utility;
-            
-            renderPlans();
+            loadPlans(type);
         }
 
-        function selectPlan(name, rate) {
-            currentPlan = { name, rate };
-            document.getElementById('reviewPlan').textContent = name;
-            document.getElementById('reviewRate').textContent = rate;
+        function selectPlan(name, type, rate) {
+            currentPlan = { name, type, rate };
+            document.getElementById('enroll-plan-name').textContent = name;
+            document.getElementById('enroll-plan-rate').textContent = rate;
             
-            document.getElementById('plansSection').classList.remove('active');
-            document.getElementById('enrollmentSection').classList.add('active');
-            document.getElementById('enrollmentSection').scrollIntoView({ behavior: 'smooth' });
+            // Reset form
+            enrollmentStep = 1;
+            updateEnrollmentStep();
             
-            goToStep(1);
+            document.getElementById('enrollment-section').classList.add('active');
+            document.getElementById('enrollment-section').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function goToStep(step) {
+        function updateEnrollmentStep() {
             document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.step-dot').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step-indicator').forEach(s => s.classList.remove('active'));
             
-            document.getElementById(`enrollStep${step}`).classList.add('active');
-            document.getElementById(`step${step}ind`).classList.add('active');
+            document.getElementById(`step${enrollmentStep}`).classList.add('active');
+            document.getElementById(`ind-step${enrollmentStep}`).classList.add('active');
+        }
+
+        function goToStep2() {
+            enrollmentStep = 2;
+            updateEnrollmentStep();
+        }
+
+        function goToStep3() {
+            // Fill review data
+            document.getElementById('review-plan').textContent = currentPlan.name;
+            document.getElementById('review-rate').textContent = currentPlan.rate;
+            document.getElementById('review-name').textContent = document.getElementById('fname').value + ' ' + document.getElementById('lname').value;
+            document.getElementById('review-address').textContent = document.getElementById('address').value + ', ' + document.getElementById('city').value;
+            document.getElementById('review-account').textContent = document.getElementById('account-num').value;
             
-            if (step === 3) {
-                // Fill review data
-                document.getElementById('reviewName').textContent = document.getElementById('fname').value + ' ' + document.getElementById('lname').value;
-                document.getElementById('reviewAccount').textContent = document.getElementById('accountNum').value;
-                const date = new Date();
-                date.setDate(date.getDate() + 15);
-                document.getElementById('reviewDate').textContent = date.toLocaleDateString();
-            }
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() + 15);
+            document.getElementById('review-date').textContent = startDate.toLocaleDateString();
+            
+            enrollmentStep = 3;
+            updateEnrollmentStep();
+        }
+
+        function goToStep1() {
+            enrollmentStep = 1;
+            updateEnrollmentStep();
+        }
+
+        function goToStep2From3() {
+            enrollmentStep = 2;
+            updateEnrollmentStep();
         }
 
         async function submitEnrollment() {
-            const btn = document.getElementById('finalSubmit');
+            const btn = document.getElementById('final-submit');
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
             btn.disabled = true;
 
@@ -1681,9 +1781,8 @@
                 city: document.getElementById('city').value,
                 zip: currentZip,
                 state: stateData[currentState].name,
-                utility: currentType === 'electric' ? stateData[currentState].electric.utility : stateData[currentState].gas.utility,
-                accountNumber: document.getElementById('accountNum').value,
-                type: currentType,
+                utility: stateData[currentState].utilities.electric,
+                accountNumber: document.getElementById('account-num').value,
                 date: new Date().toLocaleString()
             };
 
@@ -1695,62 +1794,159 @@
                 });
 
                 if (response.ok) {
-                    document.getElementById('confNumber').textContent = 'VX-' + Math.random().toString(36).substr(2, 9).toUpperCase();
-                    document.getElementById('enrollStep3').classList.remove('active');
-                    document.getElementById('enrollSuccess').classList.add('active');
+                    const confNum = 'VX-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                    document.getElementById('conf-num').textContent = confNum;
+                    
+                    document.getElementById('step3').classList.remove('active');
+                    document.getElementById('success-step').classList.add('active');
+                    showToast('Enrollment successful!');
                 } else {
                     throw new Error('Failed');
                 }
             } catch (e) {
-                alert('Error submitting. Please try again.');
+                showToast('Error submitting. Please try again.', 'error');
                 btn.innerHTML = 'Complete Enrollment <i class="fas fa-check"></i>';
                 btn.disabled = false;
             }
         }
 
-        function showSection(section) {
-            document.querySelectorAll('.plans-section, .enrollment-section').forEach(s => s.classList.remove('active'));
+        function calculateSavings() {
+            const bill = parseFloat(document.getElementById('monthlyBill').value);
+            const currentRate = parseFloat(document.getElementById('currentRate').value);
             
-            if (section === 'home') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else if (section === 'testimonials') {
-                document.getElementById('testimonials').scrollIntoView({ behavior: 'smooth' });
+            if (!bill || bill <= 0) {
+                showToast('Enter a valid monthly bill amount', 'error');
+                return;
+            }
+
+            // Calculate approximate kWh usage
+            const monthlyKwh = bill / currentRate;
+            
+            // Get Voltex rate (use average if no state selected)
+            const voltexRate = currentState ? (stateData[currentState].rates.electric.fixed12 / 100) : 0.089;
+            
+            const newBill = monthlyKwh * voltexRate;
+            const monthlySavings = bill - newBill;
+            const annualSavings = monthlySavings * 12;
+
+            document.getElementById('savingsAmount').textContent = '$' + Math.round(annualSavings);
+            document.getElementById('voltexRate').textContent = (voltexRate * 100).toFixed(1) + '¢';
+            document.getElementById('savingsResult').style.display = 'block';
+            
+            // Scroll to result
+            document.getElementById('savingsResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function submitSupport() {
+            const btn = document.getElementById('support-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            const payload = {
+                name: document.getElementById('support-name').value,
+                email: document.getElementById('support-email').value,
+                message: document.getElementById('support-msg').value,
+                _subject: "Voltex Support Request"
+            };
+
+            try {
+                const response = await fetch('https://formspree.io/f/xjkpaewv', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    document.getElementById('support-form').style.display = 'none';
+                    document.getElementById('support-success').style.display = 'block';
+                    showToast('Message sent!');
+                    setTimeout(closeSupport, 2000);
+                }
+            } catch (e) {
+                showToast('Failed to send message', 'error');
+                btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
             }
         }
 
-        function scrollToPlans() {
-            if (currentState) {
-                document.getElementById('plansSection').scrollIntoView({ behavior: 'smooth' });
-            } else {
-                scrollToZip();
+        function showSection(section) {
+            // Hide all
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelector('.plans-container')?.classList.remove('active');
+            document.getElementById('enrollment-section').classList.remove('active');
+            
+            // Show target
+            const targets = {
+                'home': 'home-section',
+                'about': 'about-section',
+                'how': 'how-section',
+                'testimonials': 'testimonials-section',
+                'faqs': 'faqs-section'
+            };
+            
+            if (targets[section]) {
+                document.getElementById(targets[section]).classList.add('active');
+                window.scrollTo(0, 0);
             }
         }
 
-        function scrollToZip() {
-            document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => document.getElementById('zipInput').focus(), 500);
+        function openSupport() {
+            document.getElementById('support-modal').classList.add('show');
         }
 
-        function resetApp() {
+        function closeSupport() {
+            document.getElementById('support-modal').classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('support-form').style.display = 'block';
+                document.getElementById('support-success').style.display = 'none';
+                document.getElementById('support-btn').innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+            }, 300);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('show');
+        }
+
+        function navigateMobile(section) {
+            toggleMobileMenu();
+            showSection(section);
+        }
+
+        function resetAll() {
             currentState = '';
             currentZip = '';
-            currentPlan = null;
             document.getElementById('zipInput').value = '';
-            document.getElementById('plansSection').classList.remove('active');
-            document.getElementById('enrollmentSection').classList.remove('active');
+            document.getElementById('plansContainer').classList.remove('active');
+            document.getElementById('enrollment-section').classList.remove('active');
+            showSection('home');
             window.scrollTo(0, 0);
         }
 
-        // Init
-        initTestimonials();
-        
-        // Allow only numbers in ZIP
-        document.getElementById('zipInput').addEventListener('input', function() {
-            this.value = this.value.replace(/[^0-9]/g, '');
+        function scrollToZip() {
+            showSection('home');
+            setTimeout(() => {
+                document.getElementById('zipInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.getElementById('zipInput').focus();
+            }, 100);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
         });
 
-        document.getElementById('zipInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') checkZip();
+        // Close modals on outside click
+        document.getElementById('support-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeSupport();
+        });
+        
+        document.getElementById('mobileMenu').addEventListener('click', function(e) {
+            if (e.target === this) toggleMobileMenu();
+        });
+
+        // Input validation
+        document.getElementById('zipInput').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
         });
     </script>
 </body>
